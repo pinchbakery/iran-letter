@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make Your Voice Heard on Iran — Hamilton Centre</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #faf9f7;
+      color: #1a1a1a;
+      line-height: 1.7;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: #111;
+    }
+
+    .subtitle {
+      font-family: system-ui, sans-serif;
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 2.5rem;
+    }
+
+    .intro {
+      border-left: 2px solid #d0ccc4;
+      padding-left: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .intro p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #333;
+      margin-bottom: 0.85rem;
+    }
+
+    .intro p:last-child { margin-bottom: 0; }
+
+    .intro .byline {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: #888;
+      margin-top: 0.75rem;
+    }
+
+    .instructions {
+      background: #f2f0eb;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .instructions .label {
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #888;
+      margin-bottom: 0.75rem;
+    }
+
+    .instructions ol {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 2;
+      color: #333;
+      padding-left: 1.25rem;
+    }
+
+    .instructions .find-mp {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: #888;
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+
+    .instructions .find-mp a { color: #3b7dd8; }
+
+    .step-heading {
+      font-family: system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-sub {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .tag-action { background: #fde8e8; color: #b91c1c; }
+    .tag-threat { background: #fef3cd; color: #92400e; }
+
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e5e2dc;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+
+    .fact-item:hover { border-color: #bbb; }
+    .fact-item.checked { border-color: #3b7dd8; background: #f0f6ff; }
+
+    .fact-item input[type="checkbox"] {
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: #3b7dd8;
+    }
+
+    .fact-item span {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field-full { margin-bottom: 1.5rem; }
+
+    label.field-label {
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      color: #111;
+      background: #fff;
+      border: 1px solid #d0ccc4;
+      border-radius: 6px;
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus { border-color: #3b7dd8; }
+
+    #letter-preview {
+      background: #fff;
+      border: 1px solid #d0ccc4;
+      border-radius: 10px;
+      padding: 1.5rem;
+      font-size: 14px;
+      line-height: 1.95;
+      color: #222;
+      white-space: pre-wrap;
+      font-family: Georgia, serif;
+      margin-bottom: 0.75rem;
+    }
+
+    #copy-btn {
+      width: 100%;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: #1a1a1a;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #copy-btn:hover { background: #333; }
+    #copy-btn.copied { background: #2d7a3a; }
+
+    .contact-block {
+      border-top: 1px solid #e5e2dc;
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-block .label {
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #888;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 5px 16px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .contact-grid .cl { color: #888; }
+    .contact-grid a { color: #3b7dd8; }
+
+    @media (max-width: 500px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <p class="eyebrow">Hamilton Centre · April 2026</p>
+  <h1>Make your voice heard on Iran</h1>
+  <p class="subtitle">A letter template for constituents who believe Canada should be doing more.</p>
+
+  <div class="intro">
+    <p>We write to our representatives regularly, and we encourage our community to do the same. We believe civic participation doesn't stop at the city limits.</p>
+    <p>Over the past several weeks, President Trump has threatened to destroy Iranian civilian infrastructure, stated publicly he is unconcerned about committing war crimes, and issued rhetoric that legal experts, the UN Secretary-General, and the Pope have all condemned as violations of international law. Meanwhile, Prime Minister Carney — who has spoken about Canada's commitment to "principled consistency" — has declined to name Trump or the United States directly in any criticism.</p>
+    <p>We think that gap matters. And we think enough Canadians saying so, clearly and respectfully, could make a difference while a fragile two-week ceasefire still holds.</p>
+    <p>We put this together to make it easy. The letter takes about five minutes. We hope you will.</p>
+    <p class="byline">— Stef & Amanda, Pinch Bakery and Plant Shop, Hamilton Centre</p>
+  </div>
+
+  <div class="instructions">
+    <p class="label">How to use this</p>
+    <ol>
+      <li>Select two or three facts from the list below.</li>
+      <li>Add your name, address, and a line about yourself.</li>
+      <li>Copy the completed letter and paste it into an email.</li>
+      <li>Send it. Contact details are at the bottom of this page.</li>
+    </ol>
+    <p class="find-mp">Not in Hamilton Centre? This letter works for any riding — just change the MP name. <a href="https://findyourmp.parl.gc.ca" target="_blank">Find your MP here.</a></p>
+  </div>
+
+  <p class="step-heading">Step 1 — Pick two or three facts to include</p>
+  <p class="step-sub">These will appear in your letter automatically. Facts marked <span class="tag tag-action">action</span> are documented events. Facts marked <span class="tag tag-threat">threat</span> are stated intentions.</p>
+
+  <div id="facts-list"></div>
+
+  <br>
+  <p class="step-heading">Step 2 — Add your details</p>
+  <div class="field-row">
+    <div>
+      <label class="field-label" for="user-name">Your full name</label>
+      <input type="text" id="user-name" placeholder="Jane Smith">
+    </div>
+    <div>
+      <label class="field-label" for="user-address">Your address</label>
+      <input type="text" id="user-address" placeholder="123 Main St, Hamilton">
+    </div>
+  </div>
+  <div class="field-full">
+    <label class="field-label" for="user-intro">A sentence about yourself <em style="font-weight:400;">(optional but recommended)</em></label>
+    <input type="text" id="user-intro" placeholder="e.g. I'm a resident of Crown Point and have lived in Hamilton Centre for twelve years.">
+  </div>
+
+  <p class="step-heading">Step 3 — Your letter</p>
+  <br>
+  <div id="letter-preview"></div>
+  <button id="copy-btn" onclick="copyLetter()">Copy letter ↗</button>
+
+  <div class="contact-block">
+    <p class="label">Contact Aslam Rana — MP for Hamilton Centre</p>
+    <div class="contact-grid">
+      <span class="cl">Email</span><span><a href="mailto:aslam.rana@parl.gc.ca">aslam.rana@parl.gc.ca</a></span>
+      <span class="cl">Phone</span><span>905-526-2155</span>
+      <span class="cl">Office</span><span>201–25 Charlton Ave E, Hamilton, ON L8N 1Y2</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const facts = [
+  { tag: "action", text: "A US strike hit a girls' school early in the conflict, killing more than 170 people, most of them children" },
+  { tag: "action", text: "A major university in Tehran was bombed during the conflict" },
+  { tag: "action", text: "Healthcare facilities have been heavily damaged throughout the war" },
+  { tag: "action", text: "A US submarine sank the Iranian warship IRIS Dena in international waters near Sri Lanka — 2,000 miles from the active war zone — as it returned from a multinational training exercise. More than 80 crew were killed, and US forces made no attempt to rescue survivors, in violation of the Geneva Convention" },
+  { tag: "action", text: "Defense Secretary Hegseth declared 'no quarter, no mercy for our enemies' — a statement legal experts and the Pentagon's own law of war manual identify as a war crime under the Hague Convention, meaning surrendering combatants would be executed rather than taken prisoner" },
+  { tag: "action", text: "An aircraft used in strikes was reportedly painted to resemble a civilian plane and concealed its weaponry — a practice known as 'perfidy' under international law, and a potential war crime" },
+  { tag: "action", text: "The Pentagon has dismantled its judge advocate general corps and removed military legal oversight — the institutional guardrails designed to prevent unlawful orders from being carried out" },
+  { tag: "threat", text: "Trump threatened to destroy all of Iran's power plants and bridges, stating 'there will be nothing like it' — blanket infrastructure destruction that legal experts say violates international law" },
+  { tag: "threat", text: "Trump threatened to target water desalination plants — infrastructure the UN identifies as indispensable to civilian survival and protected under international humanitarian law" },
+  { tag: "threat", text: "Trump warned that 'a whole civilization will die tonight' — language Amnesty International, the Pope, and the UN Secretary-General all condemned as a violation of international law" },
+  { tag: "threat", text: "Trump told reporters he is 'not at all' concerned about committing war crimes" },
+  { tag: "threat", text: "Over 100 international law scholars signed a public letter condemning the strikes as violations of the UN Charter and international humanitarian law" }
+];
+
+const selected = new Set();
+
+function buildFacts() {
+  const container = document.getElementById('facts-list');
+  facts.forEach((fact, i) => {
+    const row = document.createElement('label');
+    row.className = 'fact-item';
+    row.innerHTML = `<input type="checkbox" data-i="${i}"><span><span class="tag tag-${fact.tag}">${fact.tag}</span>${fact.text}</span>`;
+    const cb = row.querySelector('input');
+    cb.addEventListener('change', function() {
+      this.checked ? selected.add(i) : selected.delete(i);
+      row.classList.toggle('checked', this.checked);
+      updateLetter();
+    });
+    container.appendChild(row);
+  });
+}
+
+function getLetter() {
+  const name = document.getElementById('user-name').value.trim() || '[Your full name]';
+  const address = document.getElementById('user-address').value.trim() || '[Your address]';
+  const intro = document.getElementById('user-intro').value.trim() || '[Add one or two sentences about yourself \u2014 where you live, what you do here]';
+
+  const factLines = selected.size > 0
+    ? 'The record of this conflict is difficult to look away from:\n\n' + [...selected].map(i => '  \u2022 ' + facts[i].text).join('\n') + '\n\nLegal experts are clear that actions and statements of this kind violate international law \u2014 and that the rhetoric accompanying them is without precedent from a US president.'
+    : '[Select two or three facts above \u2014 they will appear here]';
+
+  return `Subject: A request from a constituent \u2014 Canada\u2019s voice on Iran
+
+Dear Mr. Rana,
+
+${intro}
+
+I\u2019m writing because I believe Canada has an important role to play in how the current conflict in Iran is handled \u2014 and I\u2019m concerned we\u2019re not playing it.
+
+${factLines}
+
+Prime Minister Carney has said that Canada holds to \u201cprinciple consistency\u201d \u2014 and that Canada makes a fundamental distinction between military objectives and obligations under international law and the respect for human rights. I agree with that distinction. I\u2019m asking that he say so clearly, and by name.
+
+When the UN Secretary-General and opposition leaders from multiple parties are publicly asking why Canada hasn\u2019t spoken up, a response of \u201call parties must follow international law\u201d is not principled consistency. It\u2019s principled ambiguity. And those are not the same thing.
+
+Canada has always carried moral weight in international affairs not because of our military or economic size, but because of the clarity we\u2019ve been willing to speak out loud. The two-week ceasefire is not a resolution. The next two weeks matter enormously \u2014 for how this conflict ends, and for what precedent gets set about what powerful countries are permitted to say and do to civilian populations.
+
+I\u2019m asking you to bring this directly to the Prime Minister.
+
+I\u2019d welcome a written response.
+
+Respectfully,
+
+${name}
+${address}`;
+}
+
+function updateLetter() {
+  document.getElementById('letter-preview').textContent = getLetter();
+}
+
+function copyLetter() {
+  navigator.clipboard.writeText(getLetter()).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy letter \u2197';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+['user-name','user-address','user-intro'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateLetter);
+});
+
+buildFacts();
+updateLetter();
+</script>
+</body>
+</html>
